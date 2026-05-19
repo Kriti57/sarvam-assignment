@@ -6,9 +6,9 @@ A developer portal for enterprise engineers to test on-device inference and comp
 
 ---
 
-## 🚀 Features
+## Features
 
-### 🧠 Part A — Inference Playground
+### Part A — Inference Playground
 
 - **Multi-modal input** — switch between text and audio (microphone recording + file upload)
 - **Token-by-token streaming** — real-time response rendering using Fetch API + ReadableStream
@@ -19,7 +19,7 @@ A developer portal for enterprise engineers to test on-device inference and comp
 
 ---
 
-### ⚖️ Part B — Model Output Diff Viewer
+### Part B — Model Output Diff Viewer
 
 - **Token-level diffing** — word-by-word comparison instead of line-level diff
 - **Custom LCS algorithm** — built from scratch using dynamic programming (no external diff libraries)
@@ -29,7 +29,7 @@ A developer portal for enterprise engineers to test on-device inference and comp
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - React 18 + TypeScript (strict mode)
 - Vite
@@ -39,7 +39,7 @@ A developer portal for enterprise engineers to test on-device inference and comp
 
 ---
 
-## ⚙️ Getting Started
+## Getting Started
 
 ```bash
 npm install
@@ -54,7 +54,7 @@ http://localhost:5173
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -73,7 +73,7 @@ src/
 
 ---
 
-## 🔬 Diff Algorithm
+## Diff Algorithm
 
 The diff engine uses a **Dynamic Programming LCS (Longest Common Subsequence)** approach:
 
@@ -93,7 +93,7 @@ For short model outputs (50–300 tokens), LCS DP is:
 
 ---
 
-## ♿ Accessibility
+## Accessibility
 
 * `aria-live="polite"` for streaming output updates
 * `aria-pressed` for toggle buttons
@@ -102,7 +102,7 @@ For short model outputs (50–300 tokens), LCS DP is:
 
 ---
 
-## 📌 Notes
+## Notes
 
 Built for **Sarvam AI Frontend Intern Assignment**
 
