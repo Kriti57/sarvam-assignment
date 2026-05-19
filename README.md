@@ -105,5 +105,3 @@ For short model outputs (50–300 tokens), LCS DP is:
 ## Notes
 
 Built for **Sarvam AI Frontend Intern Assignment**
-
-```
