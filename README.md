@@ -1,73 +1,109 @@
-# React + TypeScript + Vite
+# AI Developer Playground
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A developer portal for enterprise engineers to test on-device inference and compare model outputs — built with React + TypeScript.
 
-Currently, two official plugins are available:
+🔗 [Live Demo](https://sarvam-assignment-seven.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🧠 Part A — Inference Playground
 
-## Expanding the ESLint configuration
+- **Multi-modal input** — switch between text and audio (microphone recording + file upload)
+- **Token-by-token streaming** — real-time response rendering using Fetch API + ReadableStream
+- **Live metrics** — token counter and tokens/second updating in real time
+- **Stream control** — cancel any in-progress stream instantly using AbortController lifecycle management
+- **Robust error handling** — preserves partial output on network drops, timeouts, and user cancellation
+- **Accessible UI** — ARIA labels, `aria-live` regions, keyboard navigation, WCAG AA compliant
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### ⚖️ Part B — Model Output Diff Viewer
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Token-level diffing** — word-by-word comparison instead of line-level diff
+- **Custom LCS algorithm** — built from scratch using dynamic programming (no external diff libraries)
+- **Side-by-side comparison** — Model A vs Model B with highlighted added/removed tokens
+- **Similarity score** — percentage match between outputs
+- **Stats panel** — added, removed, and unchanged token counts
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🛠 Tech Stack
+
+- React 18 + TypeScript (strict mode)
+- Vite
+- Tailwind CSS
+- Fetch API + ReadableStream (no SDKs)
+- Custom DP-LCS diff engine
+
+---
+
+## ⚙️ Getting Started
+
+```bash
+npm install
+npm run dev
+````
+
+Open:
+
+```
+http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📁 Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── InferencePlayground.tsx   # Part A — streaming playground
+│   ├── AudioRecorder.tsx         # Microphone recording
+│   ├── DiffViewer.tsx            # Part B — diff viewer
+│   └── MetricsBar.tsx            # Live token metrics
+├── utils/
+│   ├── mockFetchStream.ts        # Simulated SSE stream
+│   ├── diffAlgorithm.ts         # LCS diff engine
+│   └── diffTokens.ts            # Tokenizer
+└── types/
+    └── diff.ts                   # Shared types
+```
+
+---
+
+## 🔬 Diff Algorithm
+
+The diff engine uses a **Dynamic Programming LCS (Longest Common Subsequence)** approach:
+
+* Tokenizes both strings at word and punctuation boundaries
+* Builds an O(m×n) DP table
+* Backtracks to generate `keep / insert / delete` operations
+* Renders highlighted tokens inline in each panel
+
+### Why LCS instead of Myers diff?
+
+Myers diff is optimal for version control systems and line-based diffs.
+For short model outputs (50–300 tokens), LCS DP is:
+
+* simpler to implement correctly
+* easier to debug and audit
+* fast enough (O(m×n) is negligible at this scale)
+
+---
+
+## ♿ Accessibility
+
+* `aria-live="polite"` for streaming output updates
+* `aria-pressed` for toggle buttons
+* `role="alert"` for error messages
+* Full keyboard navigation with visible focus states
+
+---
+
+## 📌 Notes
+
+Built for **Sarvam AI Frontend Intern Assignment**
+
 ```
